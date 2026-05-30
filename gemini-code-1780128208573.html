@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羅彤彤的作品</title>
+    <style>
+        /* --- 全域變數與重置 --- */
+        :root {
+            --primary-color: #D9B3B3; /* 柔和粉 */
+            --text-color: #6C6C6C;    /* 深灰色 */
+            --bg-color: #F2E6E6;      /* 淺粉灰背景 */
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            
+            /* 幾何花紋背景設計 (細緻交叉網格) */
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* --- 頁首設計 --- */
+        header {
+            background-color: var(--white);
+            padding: 4rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 標題旁的幾何點綴 */
+        header::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-color);
+            opacity: 0.2;
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--text-color);
+            font-weight: 700;
+            letter-spacing: 4px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- 主要內容區與 RWD 網格 --- */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* --- 卡片設計 --- */
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            
+            /* 預設隱藏，交由 JS 處理動畫 */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(108, 108, 108, 0.15);
+        }
+
+        .card-cover {
+            height: 180px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 卡片封面幾何裝飾 */
+        .card-cover::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: rotate(45deg);
+            right: -50px;
+            bottom: -50px;
+        }
+
+        .card-cover h2 {
+            color: var(--white);
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            z-index: 1;
+        }
+
+        .card-body {
+            padding: 1.8rem;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-body p {
+            color: var(--text-color);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background-color: var(--white);
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* --- 動畫 --- */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- 頁尾 --- */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>羅彤彤的作品</h1>
+    </header>
+
+    <main class="container">
+        <div class="portfolio-grid" id="portfolio-grid">
+            </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 羅彤彤 Portfolio. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 作品清單陣列
+        const works = [
+            { title: "作品 1", url: "https://tungtung103624-png.github.io/-/" },
+            { title: "作品 2", url: "https://tungtung103624-png.github.io/poke/" },
+            { title: "作品 3", url: "https://tungtung103624-png.github.io/eye/" },
+            { title: "作品 4", url: "https://tungtung103624-png.github.io/Xiao-Lai-vs.-Ke.p/" },
+            { title: "作品 5", url: "https://tungtung103624-png.github.io/music/" },
+            { title: "作品 6", url: "https://tungtung103624-png.github.io/school/" },
+            { title: "作品 7", url: "https://tungtung103624-png.github.io/food/" }
+        ];
+
+        // 取得網格容器
+        const grid = document.getElementById('portfolio-grid');
+
+        // 動態生成卡片並加上動畫延遲
+        works.forEach((work, index) => {
+            // 每張卡片延遲 0.15 秒出現，製造優雅的接續動畫效果
+            const delay = index * 0.15; 
+            
+            const cardHTML = `
+                <a href="${work.url}" target="_blank" class="card" style="animation-delay: ${delay}s">
+                    <div class="card-cover">
+                        <h2>${work.title}</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>點擊前往瀏覽專案</p>
+                        <span class="btn">View Project</span>
+                    </div>
+                </a>
+            `;
+            
+            grid.insertAdjacentHTML('beforeend', cardHTML);
+        });
+    </script>
+</body>
+</html>
